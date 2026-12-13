@@ -9,8 +9,10 @@ Install Git for Windows.
 Clone the repository and open the project folder:
 
 git clone https://github.com/prakashsuthardev/dual-apps-demo.git
+
 cd dual-apps-demo
-Start the application:
+
+Start the application command:
 
 powershell -ExecutionPolicy Bypass -File .\start.ps1
 
@@ -28,9 +30,10 @@ Log out and log back in after running these commands.
 Clone the repository:
 
 git clone https://github.com/prakashsuthardev/dual-apps-demo.git
-cd dual-apps-demo
-Make the startup script executable and run it:
 
+cd dual-apps-demo
+
+Make the startup script executable and run it:
 chmod +x start.sh
 ./start.sh
 
