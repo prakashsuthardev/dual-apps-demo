@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* Default theme = client (Ledgerline, teal). light-dark() follows the system light/dark setting. */
+@theme {
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-page: light-dark(#f6f7f9, #0e1116);
+  --color-card: light-dark(#ffffff, #161a21);
+  --color-sunk: light-dark(#eef0f3, #1d222b);
+  --color-line: light-dark(#dde1e7, #2a303b);
+  --color-ink: light-dark(#111418, #eef1f5);
+  --color-mute: light-dark(#5b6472, #9aa3b2);
+  --color-ok: light-dark(#1a7f4b, #3ccf86);
+  --color-bad: light-dark(#c8372d, #ff7a6e);
+  --color-bad-soft: light-dark(#fbe9e7, #3a1d1b);
+  --color-acc: light-dark(#0f766e, #2dd4bf);
+  --color-on-acc: light-dark(#ffffff, #04201d);
+  --color-acc-soft: light-dark(#e3f4f1, #123430);
+  --color-chrome: light-dark(#0f766e, #0f2a27);
+  --color-chrome-ink: light-dark(#ffffff, #d5f5ef);
+  --color-chrome-mute: light-dark(#a8e3da, #7fb8b0);
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-bump: bump 0.9s ease-out;
+  --animate-row: row-flash 1.6s ease-out;
+  --animate-flash: flash 1.4s ease-out;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes bump {
+    0% { transform: scale(1.04); }
+    100% { transform: none; }
+  }
+  @keyframes row-flash {
+    from { background-color: var(--color-acc-soft); }
+    to { background-color: transparent; }
+  }
+  @keyframes flash {
+    0% { background-color: var(--color-acc-soft); }
+    100% { background-color: transparent; }
+  }
+}
+
+/* Admin theme (indigo). Applied by wrapping admin screens in class="theme-admin". */
+.theme-admin {
+  --color-acc: light-dark(#4338ca, #8b8cf8);
+  --color-on-acc: light-dark(#ffffff, #0e0c24);
+  --color-acc-soft: light-dark(#ecebfb, #24234a);
+  --color-chrome: light-dark(#1b1840, #12102b);
+  --color-chrome-ink: #e9e8ff;
+  --color-chrome-mute: #aeabdb;
+}
