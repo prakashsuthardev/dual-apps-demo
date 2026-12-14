@@ -24,7 +24,7 @@ export default function AdminLogin() {
     setBusy(true);
     try {
       await signIn(email.trim(), pw);
-      navigate("/admin/dashboard", { replace: true });
+      navigate("/dashboard", { replace: true });
     } catch (error) {
       setErr(errorMessage(error));
     } finally {

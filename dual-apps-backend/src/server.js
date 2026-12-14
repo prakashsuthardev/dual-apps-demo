@@ -18,9 +18,11 @@ if (missing.length) {
 
 const PORT = Number(process.env.PORT) || 5000;
 const CLIENT_ORIGIN = process.env.CLIENT_ORIGIN || "http://localhost:5173";
+const ADMIN_ORIGIN = process.env.ADMIN_ORIGIN || "http://localhost:5174";
+const ALLOWED_ORIGINS = [CLIENT_ORIGIN, ADMIN_ORIGIN];
 
 const app = express();
-app.use(cors({ origin: CLIENT_ORIGIN }));
+app.use(cors({ origin: ALLOWED_ORIGINS }));
 app.use(express.json());
 
 app.get("/", (req, res) => res.send("Hello from backend"));
@@ -36,7 +38,7 @@ app.use((err, req, res, next) => {
 });
 
 const httpServer = http.createServer(app);
-initSocket(httpServer, CLIENT_ORIGIN);
+initSocket(httpServer, ALLOWED_ORIGINS);
 httpServer.listen(PORT, () => console.log(`Backend listening on port ${PORT}`));
 
 // Kafka can start after the backend, so retry instead of exiting.

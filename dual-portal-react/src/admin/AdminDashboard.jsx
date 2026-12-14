@@ -25,7 +25,7 @@ export default function AdminDashboard() {
   );
 
   if (!ready) return <p className="theme-admin p-10 text-mute">Loading…</p>;
-  if (!me) return <Navigate to="/admin" replace />;
+  if (!me) return <Navigate to="/" replace />;
 
   const close = () => setModal(null);
   const target = modal?.id ? users.find((x) => x.id === modal.id) : null;

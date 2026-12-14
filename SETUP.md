@@ -10,9 +10,9 @@ This project runs as Docker containers: MySQL, Kafka, the backend API, and the f
 |---|---|---|
 | Docker | Docker Desktop (with WSL 2 backend) | Docker Engine + Compose plugin |
 | Git | Git for Windows | `git` |
-| Free ports | 3306, 5000, 5173 | 3306, 5000, 5173 |
+| Free ports | 3306, 5000, 5173, 5174, 8080 | 3306, 5000, 5173, 5174, 8080 |
 
-Make sure nothing else is using ports 3306, 5000, or 5173 before you start.
+Make sure nothing else is using ports 3306, 5000, 5173, 5174, or 8080 before you start.
 
 ---
 
@@ -68,7 +68,8 @@ Make sure nothing else is using ports 3306, 5000, or 5173 before you start.
 | Portal | URL |
 |---|---|
 | Client portal | http://localhost:5173/ |
-| Admin portal | http://localhost:5173/admin |
+| Admin portal | http://localhost:5174/ |
+| phpMyAdmin | http://localhost:8080 |
 | Backend API | http://localhost:5000 |
 
 ### Demo login accounts
@@ -77,8 +78,8 @@ These are demo accounts for local testing only.
 
 | Role | Email | Password | Sign in at |
 |---|---|---|---|
-| Super Admin | superadmin@portal.com | Super@123 | /admin |
-| Admin | admin@portal.com | Admin@123 | /admin |
+| Super Admin | superadmin@portal.com | Super@123 | http://localhost:5174/ |
+| Admin | admin@portal.com | Admin@123 | http://localhost:5174/ |
 | Client | client@portal.com | Client@123 | / |
 | Client | asha.patel@portal.com | Asha@123 | / |
 | Client | rohan.desai@portal.com | Rohan@123 | / |
@@ -105,7 +106,7 @@ Running the start script again is safe. It updates the seeded accounts' password
 - **"docker: command not found" / "Cannot connect to the Docker daemon"**: Docker is not running. Open Docker Desktop (Windows) or run `sudo systemctl start docker` (Ubuntu).
 - **Ubuntu: "permission denied" on the Docker socket**: you have not logged out and back in after `usermod -aG docker`. Log out, log back in, and try again.
 - **Windows: script blocked**: always start it with the `-ExecutionPolicy Bypass` command in section 2.
-- **Port already in use**: stop the other program using ports 3306, 5000, or 5173, then start again.
+- **Port already in use**: stop the other program using ports 3306, 5000, 5173, 5174, or 8080, then start again.
 - **Backend code looks outdated after an edit** (Windows): run `docker restart dual_portal_backend`.
 - **Login fails right after first start**: wait a few seconds for MySQL to finish starting, then try again. The start script waits for MySQL, so this is rare.
 

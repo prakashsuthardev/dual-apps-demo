@@ -12,9 +12,9 @@ export default function ManageAdmins() {
   const [modal, setModal] = useState(null); // {} = new admin, { id } = edit
 
   if (!ready) return <p className="theme-admin p-10 text-mute">Loading…</p>;
-  if (!me) return <Navigate to="/admin" replace />;
+  if (!me) return <Navigate to="/" replace />;
   // Only Super Admins can reach this page; everyone else goes back to the dashboard.
-  if (adminRole() !== "SUPER_ADMIN") return <Navigate to="/admin/dashboard" replace />;
+  if (adminRole() !== "SUPER_ADMIN") return <Navigate to="/dashboard" replace />;
 
   const close = () => setModal(null);
   const target = modal?.id ? staff.find((s) => s.id === modal.id) : null;

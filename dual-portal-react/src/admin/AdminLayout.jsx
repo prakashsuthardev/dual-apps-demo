@@ -24,16 +24,16 @@ export default function AdminLayout({ active, children }) {
   const navigate = useNavigate();
 
   const items = [
-    { key: "users", label: "Users", to: "/admin/dashboard", state: { view: "users" }, d: "M4 20c0-4 3.6-6 8-6s8 2 8 6M12 11a4 4 0 100-8 4 4 0 000 8z" },
+    { key: "users", label: "Users", to: "/dashboard", state: { view: "users" }, d: "M4 20c0-4 3.6-6 8-6s8 2 8 6M12 11a4 4 0 100-8 4 4 0 000 8z" },
     ...(can("admin.view")
-      ? [{ key: "admins", label: "Admins", to: "/admin/staff", d: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" }]
+      ? [{ key: "admins", label: "Admins", to: "/staff", d: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" }]
       : []),
-    { key: "profile", label: "My profile", to: "/admin/dashboard", state: { view: "profile" }, d: "M5 21v-1a7 7 0 0114 0v1M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9z" },
+    { key: "profile", label: "My profile", to: "/dashboard", state: { view: "profile" }, d: "M5 21v-1a7 7 0 0114 0v1M12 12a4.5 4.5 0 100-9 4.5 4.5 0 000 9z" },
   ];
 
   const signOut = () => {
     logout();
-    navigate("/admin", { replace: true });
+    navigate("/", { replace: true });
   };
 
   return (

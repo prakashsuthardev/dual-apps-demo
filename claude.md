@@ -9,7 +9,7 @@
 ## Architecture rules
 - `src/admin/*` and `src/client/*` must never import from each other. No `shared/` folder.
 - Token keys: `admin_token` + `admin_role` for admin, `client_token` for client.
-- Redirect `/admin/staff` to `/admin/dashboard` unless `admin_role === 'SUPER_ADMIN'`.
+- Redirect `/staff` to `/dashboard` unless `admin_role === 'SUPER_ADMIN'`.
 - Force logout from `/dashboard` when `clientApi` gets a `403` locked-account response.
 - User fields: `name`, `city`, `email`, `mobile`, `amount`, `locked`.
 - An amount added by an admin is summed with the existing balance.
@@ -28,9 +28,11 @@ src/
 │   ├── AdminContext.jsx    signed-in admin, loaded users/staff, actions
 │   ├── AdminForms.jsx      modal, person form, add-amount form
 │   ├── AdminLayout.jsx     sidebar shell and toast
-│   ├── AdminLogin.jsx      /admin
-│   ├── AdminDashboard.jsx  /admin/dashboard (Users, My profile)
-│   └── ManageAdmins.jsx    /admin/staff (SUPER_ADMIN only)
+│   ├── AdminApp.jsx        admin routes (inside AdminProvider)
+│   ├── AdminLogin.jsx      /
+│   ├── AdminDashboard.jsx  /dashboard (Users, My profile)
+│   ├── ManageAdmins.jsx    /staff (SUPER_ADMIN only)
+│   ├── index.html, main.jsx  admin entry (port 5174)
 ├── client/
 │   ├── clientApi.js        Axios client (VITE_CLIENT_API_URL); client_token; 403 force logout
 │   ├── clientSocket.js     Socket.IO client (VITE_SOCKET_URL); auth = client token
@@ -38,8 +40,9 @@ src/
 │   ├── ClientLogin.jsx     /
 │   ├── ClientDashboard.jsx /dashboard
 │   └── Logo.jsx
-├── App.jsx                 top-level routes
-├── main.jsx                React root
+├── client/
+│   ├── ClientApp.jsx       client routes
+│   ├── index.html, main.jsx  client entry (port 5173)
 └── index.css               Tailwind + theme (.theme-admin = admin indigo)
 ```
 
@@ -51,8 +54,8 @@ src/
   - `account_locked` -> disconnect, clear `client_token`, return to `/` with the notice.
 - No sample data in the app. All data comes from the API.
 
-## Routes (`src/App.jsx`)
+## Routes (`src/client/ClientApp.jsx`, `src/admin/AdminApp.jsx`)
 - Client (emerald theme): `/`, `/dashboard`
-- Admin (indigo/dark theme): `/admin`, `/admin/dashboard`, `/admin/staff`
+- Admin (indigo/dark theme, port 5174): `/`, `/dashboard`, `/staff`
 - Anything else redirects to `/`
-- `/dashboard` and `/admin/dashboard` with no stored token redirect to their sign-in page.
+- `/dashboard` with no stored token redirects to `/` on each app's sign-in page.

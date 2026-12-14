@@ -16,7 +16,7 @@ api.interceptors.response.use(
     const isLogin = err.config?.url?.endsWith("/login");
     if (err.response?.status === 401 && !isLogin) {
       clearAdminSession();
-      if (window.location.pathname !== "/admin") window.location.assign("/admin");
+      if (window.location.pathname !== "/") window.location.assign("/");
     }
     return Promise.reject(err);
   }
